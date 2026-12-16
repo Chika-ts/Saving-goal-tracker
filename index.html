@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Goal Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Personal savings</p>
+      <h1>Make every goal feel closer.</h1>
+      <p class="intro">Set your goals, record where you are today, and watch every dollar move you forward.</p>
+    </header>
+
+    <section class="card setup-card" aria-labelledby="setup-heading">
+      <div class="section-heading">
+        <span class="step">01</span>
+        <div>
+          <h2 id="setup-heading">Add a goal</h2>
+          <p>Give each goal a name and a target amount.</p>
+        </div>
+      </div>
+
+      <form id="goal-form" novalidate>
+        <div class="field">
+          <label for="goal-name">Goal name</label>
+          <input id="goal-name" name="goalName" type="text" maxlength="60" placeholder="Emergency fund" autocomplete="off">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="target-amount">Target amount</label>
+          <div class="money-input">
+            <span aria-hidden="true">$</span>
+            <input id="target-amount" name="targetAmount" type="number" min="0.01" step="0.01" placeholder="5,000.00" inputmode="decimal">
+          </div>
+          <p class="error" id="target-error"></p>
+        </div>
+        <div class="field deadline-field">
+          <label for="goal-deadline">Deadline <span class="optional">Optional</span></label>
+          <input id="goal-deadline" name="goalDeadline" type="date">
+          <p class="error" id="deadline-error"></p>
+        </div>
+        <button type="submit">Create goal <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="goals-section" aria-labelledby="goals-heading">
+      <div class="section-heading">
+        <span class="step">02</span>
+        <div>
+          <h2 id="goals-heading">Your goals</h2>
+          <p>Update each goal with your current saved total.</p>
+        </div>
+      </div>
+      <p class="empty-state" id="empty-state">No goals yet. Add your first one above.</p>
+      <div id="goals-list" class="goals-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
