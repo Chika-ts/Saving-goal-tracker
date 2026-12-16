@@ -1,11 +1,11 @@
 :root {
   --ink: #17332f;
   --muted: #667873;
-  --cream: #b6de7c;
+  --cream: #b4d6f1;
   --paper: #fffdf7;
-  --green: #1f755e;
-  --green-light: #b9dfc9;
-  --line: #d9ded5;
+  --green: #3ca090;
+  --green-light: #c9f0d9;
+  --line: #c3d2c9;
   --danger: #b23b32;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
@@ -28,7 +28,7 @@ body {
 h1 { max-width: 650px; margin: .35rem 0 .8rem; font-family: Georgia, serif; font-size: clamp(2.5rem, 8vw, 4.7rem); font-weight: 500; letter-spacing: -.045em; line-height: .98; }
 .intro { max-width: 570px; margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
 .card { margin-top: 1.25rem; padding: clamp(1.4rem, 5vw, 2.4rem); border: 1px solid rgba(23, 51, 47, .12); border-radius: 24px; background: rgba(255, 253, 247, .93); box-shadow: 0 20px 55px rgba(38, 59, 51, .08); }
-.summary-card { border-color: rgba(31, 117, 94, .25); }
+.summary-card { border-color: rgba(31, 117, 94, .25); background-color: #EDE3F7; }
 .summary-card h2 { margin: 0 0 1.2rem; font-size: 1.45rem; }
 .summary-grid { display: grid; margin: 0; }
 .summary-stat { min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .85rem 0; }
