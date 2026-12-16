@@ -1,6 +1,9 @@
 const goalForm = document.querySelector('#goal-form');
 const goalsList = document.querySelector('#goals-list');
 const emptyState = document.querySelector('#empty-state');
+const summaryGoalCount = document.querySelector('#summary-goal-count');
+const summaryTotalSaved = document.querySelector('#summary-total-saved');
+const summaryTotalTarget = document.querySelector('#summary-total-target');
 
 let goals = [];
 let nextGoalId = 1;
@@ -36,7 +39,18 @@ function getDeadlineStatus(deadline) {
   return `<p class="deadline-status${days <= 7 ? ' due-soon' : ''}">${days} ${days === 1 ? 'day' : 'days'} remaining</p>`;
 }
 
+function renderSummary() {
+  const totalSaved = goals.reduce((total, goal) => total + goal.saved, 0);
+  const totalTarget = goals.reduce((total, goal) => total + goal.target, 0);
+
+  summaryGoalCount.textContent = goals.length;
+  summaryTotalSaved.textContent = currency.format(totalSaved);
+  summaryTotalTarget.textContent = currency.format(totalTarget);
+}
+
 function renderGoals() {
+  // Keep the summary in sync whenever the goal list changes.
+  renderSummary();
   emptyState.hidden = goals.length > 0;
   goalsList.innerHTML = goals.map((goal) => {
     const percentage = (goal.saved / goal.target) * 100;
@@ -130,3 +144,6 @@ goalsList.addEventListener('click', (event) => {
   goals = goals.filter((goal) => goal.id !== Number(card.dataset.goalId));
   renderGoals();
 });
+
+// Display the initial totals, including when no goals exist.
+renderSummary();
